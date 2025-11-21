@@ -308,6 +308,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               <option value="Mech. Engg.">Mechanical Engineering</option>
               <option value="First Year">First Year</option>
               <option value="MBA">Master of Business Administration</option>
+              <option value="Accounts">Accounts</option>
+              <option value="IQAC">IQAC</option>
+              <option value="TPO">TPO</option>
             </select>
           </div>
 
@@ -322,7 +325,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               minlength="6"
               required>
           </div>
-
+          <div class="form-group">
+  <label class="form-label" for="confirm_password">Confirm Password</label>
+  <input 
+    type="password" 
+    id="confirm_password"
+    name="confirm_password" 
+    class="form-input"
+    placeholder="Re-type your password"
+    required
+    oncopy="return false" 
+    onpaste="return false" 
+    oncut="return false"
+    oncontextmenu="return false">
+  <small id="pass_msg" style="color:#dc2626; font-size:0.8rem; display:none;">
+    Passwords do not match
+  </small>
+</div>
           <button type="submit" class="btn-primary">
             Create Account
           </button>
@@ -336,3 +355,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </div>
 </body>
 </html>
+<script>
+  const pass = document.getElementById("password");
+  const confirmPass = document.getElementById("confirm_password");
+  const msg = document.getElementById("pass_msg");
+  const submitBtn = document.querySelector("button[type='submit']");
+
+  function validatePasswords() {
+    if (confirmPass.value.trim() === "" || pass.value.trim() === "") {
+      msg.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = "0.6";
+      return;
+    }
+
+    if (pass.value !== confirmPass.value) {
+      msg.style.display = "block";
+      msg.textContent = "Passwords do not match";
+      msg.style.color = "#dc2626";
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = "0.6";
+    } else {
+      msg.style.display = "block";
+      msg.textContent = "Passwords match ✔";
+      msg.style.color = "#16a34a";
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = "1";
+    }
+  }
+
+  pass.addEventListener("input", validatePasswords);
+  confirmPass.addEventListener("input", validatePasswords);
+
+  // Initially disable the button
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = "0.6";
+</script>

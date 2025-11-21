@@ -1,4 +1,4 @@
-<?php
+                                                                                                                                                                        <?php
 $conn = new mysqli('localhost', 'root', '', 'publication');
 
 echo "Data in different tables:\n\n";

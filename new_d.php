@@ -821,9 +821,14 @@ $email=$_SESSION["email"];
             Teaching & Learning
           </a>
         </li>
-    
         <li>
           <a href="home.php" class="nav-link">
+            <span class="material-icons">article</span>
+            Publications & Research
+          </a>
+        </li>
+        <li>
+          <a href="pd.php" class="nav-link">
             <span class="material-icons">workspace_premium</span>
             Professional Development
           </a>
@@ -847,6 +852,12 @@ $email=$_SESSION["email"];
           </a>
         </li>
         <li>
+          <a href="ip.php" class="nav-link">
+            <span class="material-icons">public</span>
+            International programs
+          </a>
+        </li>
+        <li>
           <a href="mis.php" class="nav-link">
             <span class="material-icons">more_horiz</span>
             Miscellaneous
@@ -866,11 +877,6 @@ $email=$_SESSION["email"];
             View Reports
           </a>
         </li>
-		<li><a href="complete_details.php" class="nav-link">
-        <span class="material-icons">analytics</span>
-        <span>Complete Your Details</span>
-      </a>
-		</li>
         <li>
           <a href="logout.php" class="nav-link logout-link">
             <span class="material-icons">exit_to_app</span>
@@ -915,6 +921,10 @@ $email=$_SESSION["email"];
         <span class="material-icons">event</span>
         <span>Sessions</span>
       </a>
+      <a href="ip.php" class="mini-nav-item">
+        <span class="material-icons">public</span>
+        <span>International</span>
+      </a>
       <a href="mis.php" class="mini-nav-item">
         <span class="material-icons">more_horiz</span>
         <span>Other</span>
@@ -922,10 +932,6 @@ $email=$_SESSION["email"];
       <a href="reports.php" class="mini-nav-item">
         <span class="material-icons">analytics</span>
         <span>Reports</span>
-      </a>
-	   <a href="complete_details.php" class="mini-nav-item">
-        <span class="material-icons">analytics</span>
-        <span>Complete Your Details</span>
       </a>
       <a href="logout.php" class="mini-nav-item">
         <span class="material-icons">logout</span>
